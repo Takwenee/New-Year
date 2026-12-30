@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سيكرت سانتا تكوين</title>
-<meta name="claude:search" content="A Secret Santa gift draw page for a team, in Arabic. Each person picks their own name, locks it with a four-digit code, and taps a gift box that opens with confetti to reveal the colleague they will buy a gift for. Dark night sky with falling snow, a garland of lights, snowy hills with pine trees and a waving Santa, and fireworks that burst and gather into a glowing 2027 for the new year. Arabic and English with a language switch. Also known as a gift exchange or Kris Kringle draw.">
+<title>هدايا السنة الجديدة · تكوين</title>
+<meta name="claude:search" content="A New Year gift exchange draw page for a team, in Arabic and English. Each person picks their own name, locks it with a four-digit code, and taps a gift box that opens with confetti to reveal the colleague they will buy a gift for. Dark night sky with falling snow, a garland of lights, snowy hills with pine trees, and fireworks that burst and gather into a glowing 2027. Also known as a gift swap or name draw.">
 <meta name="theme-color" content="#050510">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@ body[data-view=box] #v-box,body[data-view=reveal] #v-box,body[data-view=done] #v
 @keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(4px)}}
 
 h1,h2{font-family:var(--display);margin:0;line-height:1.15}
-h1{font-size:clamp(44px,9vw,80px);font-weight:900;letter-spacing:-.01em}
+h1{font-size:clamp(32px,9.2vw,80px);font-weight:900;letter-spacing:-.01em}
 h2{font-size:clamp(28px,6vw,42px);font-weight:800}
 .kicker{font-family:var(--display);font-weight:700;font-size:clamp(15px,2.4vw,18px);color:var(--rose);margin:0 0 clamp(16px,3vw,22px)}
 .lead{color:var(--muted);font-size:clamp(16px,2.3vw,18px);max-width:36ch;margin:12px auto 0}
@@ -268,11 +268,10 @@ footer{position:relative;z-index:2;text-align:center;font-size:12px;color:var(--
         <canvas class="yearfx" id="yearfx" aria-hidden="true"></canvas>
         <div class="halo"></div><div class="orbit"></div>
         <div class="gift"><div class="float" data-gift></div></div>
-        <div class="santa" data-santa></div>
       </div>
       <div class="copy">
       <p class="kicker" data-t="kicker"></p>
-      <h1 id="t1"><span class="hatwrap"><span data-t="title"></span><span class="hat" aria-hidden="true" data-hat></span></span></h1>
+      <h1 id="t1"><span data-t="title"></span></h1>
       <p class="lead" data-t="lead"></p>
       <div style="margin-top:24px"><button class="btn cta" id="go" data-t="go"></button></div>
       <div class="progress wait" id="progress">
@@ -314,7 +313,6 @@ footer{position:relative;z-index:2;text-align:center;font-size:12px;color:var(--
         <div class="halo"></div><div class="orbit"></div>
         <div class="rays"></div><div class="flash"></div>
         <div class="gift"><div class="tap" data-gift></div></div>
-        <div class="santa" data-santa></div>
         <div class="result">
           <div class="for" data-t="for"></div>
           <div class="name" id="toName"></div>
@@ -386,11 +384,11 @@ const show = v => { if (v === 'intro' && document.body.dataset.view !== 'intro')
 /* ---------- language ---------- */
 const DICT = {
  ar: {
-  kicker:'كريسماس تكوين وسنة جديدة سعيدة', title:'سيكرت سانتا', lead:'اختار اسمك، افتح العلبة، وهتعرف هتجيب هدية لمين. والاسم يفضل سر بينك وبين نفسك.',
+  kicker:'تكوين بتهادي بعضها', title:'سنة جديدة سعيدة', lead:'اختار اسمك، افتح العلبة، وهتعرف هتجيب هدية لمين. والاسم يفضل سر بينك وبين نفسك.',
   go:'يلا نسحب', pickTitle:'انت مين؟', pickLead:'دوس على اسمك انت، مش اسم حد تاني.', search:'دوّر على اسمك', legend:'صاحبه سحب وقفله برقمه',
-  back:'رجوع', notMeBack:'مش أنا، رجوع', hello:'أهلًا', tap:'دوس على العلبة', tapSub:'سانتا مستنيك تفتحها', openBox:'افتح العلبة', for:'هتجيب هدية لـ',
+  back:'رجوع', notMeBack:'مش أنا، رجوع', hello:'أهلًا', tap:'دوس على العلبة', tapSub:'هديتك مستنياك تفتحها', openBox:'افتح العلبة', for:'هتجيب هدية لـ',
   secret:'ده سر. محدش يعرفه غيرك. ولو نسيته، افتح الصفحة واختار اسمك واكتب رقمك السري.', ok:'تمام', hide:'خبّي الاسم', show:'وريني الاسم',
-  doneTitle:'انت سحبت خلاص يا', doneLead:'اسم الزميل اللي هتجيبله هدية مستخبي هنا.', holdCap:'اضغط مطولًا عشان تشوفه', greet:'كريسماس سعيد، وكل سنة وانت طيب.',
+  doneTitle:'انت سحبت خلاص يا', doneLead:'اسم الزميل اللي هتجيبله هدية مستخبي هنا.', holdCap:'اضغط مطولًا عشان تشوفه', greet:'سنة جديدة سعيدة، وكل سنة وانت طيب.',
   notMine:'ده مش موبايلي', errTitle:'مش قادرين نوصل للسحبة', errLead:'اتأكد إن النت شغال وجرّب تاني.', retry:'جرّب تاني',
   sheetQ:n=>`انت <bdi>${n}</bdi>؟`, sheetSet:'هتختار رقم سري من أربع أرقام يقفل اسمك، ومحدش غيرك هيقدر يفتحه.', sheetEnter:'الاسم ده اتقفل قبل كده برقم سري. لو انت صاحبه، هتكتب نفس الرقم.',
   yes:'أيوه، أنا', no:'لأ، رجوع', you:'انت', locked:'مقفول',
@@ -410,11 +408,11 @@ const DICT = {
   langBtn:'English'
  },
  en: {
-  kicker:'Takwene Christmas & Happy New Year', title:'Secret Santa', lead:'Pick your name, open the box, and find out who you’re getting a gift for. The name stays your secret.',
+  kicker:'Takwene gift exchange', title:'Happy New Year', lead:'Pick your name, open the box, and find out who you’re getting a gift for. The name stays your secret.',
   go:'Let’s draw', pickTitle:'Who are you?', pickLead:'Tap your own name, not someone else’s.', search:'Find your name', legend:'Already drawn and locked with a code',
-  back:'Back', notMeBack:'Not me, go back', hello:'Hi', tap:'Tap the box', tapSub:'Santa’s waiting for you to open it', openBox:'Open the box', for:'You’re getting a gift for',
+  back:'Back', notMeBack:'Not me, go back', hello:'Hi', tap:'Tap the box', tapSub:'Your gift is waiting for you', openBox:'Open the box', for:'You’re getting a gift for',
   secret:'It’s a secret. Only you know it. If you forget, open the page, pick your name and enter your code.', ok:'Got it', hide:'Hide the name', show:'Show the name',
-  doneTitle:'You’ve already drawn,', doneLead:'The name of the colleague you’re buying for is hidden here.', holdCap:'Press and hold to see it', greet:'Merry Christmas and a happy new year.',
+  doneTitle:'You’ve already drawn,', doneLead:'The name of the colleague you’re buying for is hidden here.', holdCap:'Press and hold to see it', greet:'Happy new year, and all the best.',
   notMine:'This isn’t my phone', errTitle:'We can’t reach the draw', errLead:'Check your connection and try again.', retry:'Try again',
   sheetQ:n=>`Are you <bdi>${n}</bdi>?`, sheetSet:'You’ll choose a 4-digit code that locks your name, so nobody else can open it.', sheetEnter:'This name was already locked with a code. If it’s yours, enter the same code.',
   yes:'Yes, that’s me', no:'No, go back', you:'You', locked:'locked',
@@ -440,7 +438,7 @@ const num = n => LANG === 'ar' ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧
 let lastCount = null;
 function applyLang(){
   const h = document.documentElement; h.lang = LANG; h.dir = LANG === 'ar' ? 'rtl' : 'ltr';
-  document.title = LANG === 'ar' ? 'سيكرت سانتا تكوين' : 'Takwene Secret Santa';
+  document.title = LANG === 'ar' ? 'هدايا السنة الجديدة · تكوين' : 'Takwene New Year gift exchange';
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = T(el.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T(el.dataset.tp));
   document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', T(el.dataset.ta)));
@@ -572,9 +570,9 @@ function tree(x, h, far){
     const top = -h + h*f, bw = w*(.55 + f*.6);
     return `<path d="M${x} ${top} L${x+bw/2} ${top+h*.42} L${x-bw/2} ${top+h*.42}Z" fill="${c}"/><path d="M${x} ${top} L${x+bw*.22} ${top+h*.18} Q${x} ${top+h*.24} ${x-bw*.22} ${top+h*.18}Z" fill="#E9E9F2" opacity="${far?.35:.8}"/>`;
   }).join('');
-  const lights = far ? '' : [[-.12,-.5,'#C8102E'],[.1,-.35,'#F0B43C'],[-.06,-.18,'#FF4D63'],[.16,-.12,'#FEFEFE']].map(([dx,dy,col]) => `<circle class="tl" cx="${x+dx*w}" cy="${dy*h}" r="${h*.024}" fill="${col}"/>`).join('');
+  const lights = '' &&  [[-.12,-.5,'#C8102E'],[.1,-.35,'#F0B43C'],[-.06,-.18,'#FF4D63'],[.16,-.12,'#FEFEFE']].map(([dx,dy,col]) => `<circle class="tl" cx="${x+dx*w}" cy="${dy*h}" r="${h*.024}" fill="${col}"/>`).join('');
   const s = h*.07, cy = -h - s*.6;
-  const star = far ? '' : `<path class="star" d="${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2, r=i%2?s*.45:s; return (i?'L':'M')+(x+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1);}).join('')}Z" fill="#F0B43C"/>`;
+  const star = '' &&  `<path class="star" d="${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2, r=i%2?s*.45:s; return (i?'L':'M')+(x+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1);}).join('')}Z" fill="#F0B43C"/>`;
   return `<g transform="translate(0 ${far?120:142})"><rect x="${x-h*.04}" y="-4" width="${h*.08}" height="10" fill="#2A1A20"/>${tiers}${lights}${star}</g>`;
 }
 function drawGround(){
