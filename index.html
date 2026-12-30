@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>هدايا السنة الجديدة · تكوين</title>
-<meta name="claude:search" content="A New Year gift exchange draw page for a team, in Arabic and English. Each person picks their own name, locks it with a four-digit code, and taps a gift box that opens with confetti to reveal the colleague they will buy a gift for. Dark night sky with falling snow, a garland of lights, snowy hills with pine trees, and fireworks that burst and gather into a glowing 2027. Also known as a gift swap or name draw.">
+<meta name="claude:search" content="A New Year gift exchange draw page for a team, in Arabic and English. Each person picks their own name, locks it with a four-digit code, and taps a gift box that opens with confetti to reveal the colleague they will buy a gift for. Dark night sky with falling snow, snowy hills with pine trees, and fireworks that burst and gather into a glowing 2027. Also known as a gift swap or name draw.">
 <meta name="theme-color" content="#050510">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@ bdi{unicode-bidi:isolate}
 .tl:nth-of-type(2n){animation-delay:-.8s}.tl:nth-of-type(3n){animation-delay:-1.4s}
 
 .app{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column;
-  padding:max(66px,calc(env(safe-area-inset-top) + 50px)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+  padding:max(22px,calc(env(safe-area-inset-top) + 12px)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;width:100%;margin:0 auto}
 .logo{height:clamp(38px,5.4vw,58px);width:auto;display:block;filter:drop-shadow(0 4px 18px rgba(200,16,46,.35))}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(16,16,31,.6)}
@@ -253,7 +253,6 @@ footer{position:relative;z-index:2;text-align:center;font-size:12px;color:var(--
 </head>
 <body data-view="intro">
 <canvas id="sky"></canvas>
-<div class="garland" id="garland" aria-hidden="true"></div>
 <div class="ground" aria-hidden="true" id="ground"></div>
 
 <div class="app">
@@ -274,10 +273,6 @@ footer{position:relative;z-index:2;text-align:center;font-size:12px;color:var(--
       <h1 id="t1"><span data-t="title"></span></h1>
       <p class="lead" data-t="lead"></p>
       <div style="margin-top:24px"><button class="btn cta" id="go" data-t="go"></button></div>
-      <div class="progress wait" id="progress">
-        <div class="txt" id="count"></div>
-        <div class="bar"><i id="barFill"></i></div>
-      </div>
       </div>
     </section>
 
@@ -432,7 +427,7 @@ const DICT = {
   langBtn:'عربي'
  }
 };
-let LANG = (() => { try { return localStorage.getItem('tk-santa-lang') || 'ar'; } catch(e){ return 'ar'; } })();
+let LANG = (() => { try { return localStorage.getItem('tk-santa-lang') || 'en'; } catch(e){ return 'en'; } })();
 const T = k => DICT[LANG][k];
 const num = n => LANG === 'ar' ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
 let lastCount = null;
@@ -452,6 +447,7 @@ function applyLang(){
 }
 $('lang').onclick = () => { LANG = LANG === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('tk-santa-lang', LANG); } catch(e){} applyLang(); };
 function renderCount(){
+  if (!$('count')) return;
   if (lastCount === null) { $('count').textContent = T('countWait'); return; }
   if (lastCount === 'fail') { $('count').textContent = T('countFail'); return; }
   const [d,n] = lastCount; $('count').innerHTML = d ? T('countSome')(num(d), num(n)) : T('countNone')(num(n));
@@ -598,8 +594,7 @@ async function loadNames(){
   } finally { clearTimeout(slowT); $('slow').textContent = ''; }
   const done = people.filter(p=>p.claimed).length;
   lastCount = [done, people.length]; renderCount();
-  $('progress').classList.remove('wait');
-  requestAnimationFrame(() => $('barFill').style.width = (people.length ? Math.max(3, done/people.length*100) : 0) + '%');
+  if ($('barFill')) requestAnimationFrame(() => $('barFill').style.width = (people.length ? Math.max(3, done/people.length*100) : 0) + '%');
 }
 function skeleton(){ $('names').innerHTML = Array.from({length:12}, () => '<div class="skel"></div>').join(''); }
 function renderNames(f=''){
@@ -898,8 +893,8 @@ function drawFx(){
   if (bits.length) requestAnimationFrame(drawFx); else { running = false; fc.clearRect(0,0,W,H); }
 }
 
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); drawGarland(); drawGround(); startYear(); }, 150); });
-size(); drawGarland(); drawGround(); requestAnimationFrame(drawSky); if (reduce) drawSky(performance.now());
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); drawGround(); startYear(); }, 150); });
+size(); drawGround(); requestAnimationFrame(drawSky); if (reduce) drawSky(performance.now());
 
 if (store.get()) toDone();
 applyLang();
